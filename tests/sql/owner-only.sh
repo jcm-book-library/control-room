@@ -119,10 +119,10 @@ same "no owner only policy was created by the failed run" "$(sql "$(printf "$OWN
 same "the failed run left nothing behind, not even the owners table (all or nothing)" "$(sql "select to_regclass('shared.owners') is null")" "t"
 
 echo "== Locked schemas that must stay open are refused"
-variant owner@example.com "s/array\['brain'\]/array['brain','books']/" "$DIR/books-lock.sql"
+variant owner@example.com "s/v_schemas constant text\[\] := array\[/&'books', /" "$DIR/books-lock.sql"
 if apply "$DIR/books-lock.sql" >/dev/null 2>&1; then bad "locking books is refused" "ran"; else ok "locking books is refused"; fi
 for s in family shared; do
-  variant owner@example.com "s/array\['brain'\]/array['$s']/" "$DIR/s.sql"
+  variant owner@example.com "s/v_schemas constant text\[\] := array\[[^]]*\]/v_schemas constant text[] := array['$s']/" "$DIR/s.sql"
   if apply "$DIR/s.sql" >/dev/null 2>&1; then bad "locking $s is refused" "ran"; else ok "locking $s is refused"; fi
 done
 same "nothing was locked by the refused runs" "$(sql "select count(*) from pg_policy where polname='owner only'")" "0"
@@ -226,7 +226,7 @@ same "the check lists an unlocked app schema's table and a view that skips the l
 same "a new table in a listed schema is locked by simply running it again" "$(sql "select count(*) from pg_policy p join pg_class c on c.oid=p.polrelid where c.relname='extra' and p.polname='owner only'")" "1"
 refused "member cannot write to the new Brain table" authenticated $M "insert into brain.extra (note) values ('x')"
 check "owner can write to the new Brain table" authenticated $O "insert into brain.extra (note) values ('x') returning note" "x"
-variant owner@example.com "s/array\['brain'\]/array['brain','albums']/" "$DIR/with-albums.sql"
+variant owner@example.com "s/v_schemas constant text\[\] := array\[/&'albums', /" "$DIR/with-albums.sql"
 out=$(apply "$DIR/with-albums.sql")
 same "adding albums to the list locks its table; only the leaky view is left" "$out" "albums|v_bad|view that skips the lock (needs security_invoker = true)"
 $PSQL -c "alter view albums.v_bad set (security_invoker = true)"
