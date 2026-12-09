@@ -71,7 +71,7 @@ grant execute on function shared.is_owner() to authenticated;
 
 do $$
 declare
-  v_schemas constant text[] := array['brain'];   -- ADD an app's schema here when it moves
+  v_schemas constant text[] := array['brain', 'hub'];   -- ADD an app's schema here when it moves
   never_lock constant text[] := array['books', 'family', 'shared', 'public', 'auth', 'storage',
     'realtime', 'vault', 'extensions', 'graphql', 'graphql_public', 'information_schema'];
   s text;

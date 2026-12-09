@@ -25,6 +25,7 @@ Done once a week has passed with nothing missing. Then Albums can start.
 - **The Brain reads one shared "activity" view** instead of reaching into five different sheets. Books is its first feed.
 - **One sign-in for every app** in a browser (section 3).
 - **Keep it awake.** Free projects pause after about a week without use. Daily use of switched-over apps fixes that; section 4 has a backup plan.
+- **Merging apps into one** (the Entertainment Hub's `hub` schema, later The Brain's tabs) follows [CONSOLIDATION-PLAYBOOK.md](CONSOLIDATION-PLAYBOOK.md). `hub` is on the owner-only list (section 8) since 8 Dec 2026.
 
 ## 1. One project for all apps
 
